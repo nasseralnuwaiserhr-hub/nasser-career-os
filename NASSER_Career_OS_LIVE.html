@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#07111f">
+<title>NASSER Career OS</title>
+<style>
+:root{--bg:#07111f;--panel:#0d1b2d;--panel2:#102238;--line:#21364d;--text:#f4f7fb;--muted:#9fb0c3;--green:#47e0a4;--amber:#ffbf4b;--danger:#ff6b6b}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,Arial,sans-serif}
+body{min-height:100vh;padding-bottom:calc(92px + env(safe-area-inset-bottom))}
+button,input{font:inherit}.app{max-width:760px;margin:auto}.top{position:sticky;top:0;z-index:20;background:rgba(7,17,31,.92);backdrop-filter:blur(14px);padding:calc(14px + env(safe-area-inset-top)) 18px 12px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:12px}.avatar{width:48px;height:48px;border-radius:16px;background:linear-gradient(145deg,#164a51,#24436a);display:grid;place-items:center;font-weight:900}.brand h1{font-size:18px;margin:0}.brand p{margin:4px 0 0;color:var(--muted);font-size:12px}
+main{padding:18px}.view{display:none}.view.active{display:block}.hero{padding:24px;border:1px solid var(--line);border-radius:28px;background:radial-gradient(circle at 15% 10%,rgba(71,224,164,.16),transparent 35%),linear-gradient(145deg,#0b1b2c,#0f2137)}
+.pill{display:inline-flex;gap:8px;align-items:center;background:rgba(71,224,164,.1);border:1px solid rgba(71,224,164,.25);color:#8bf0c9;padding:8px 12px;border-radius:999px;font-size:13px}.dot{width:8px;height:8px;border-radius:50%;background:var(--green)}
+.hero h2{font-size:34px;line-height:1.25;margin:20px 0 10px}.hero h2 span{color:var(--green)}.hero p{color:var(--muted);line-height:1.9;margin:0}.actions{display:flex;gap:10px;margin-top:20px}.btn{border:0;border-radius:16px;padding:14px 16px;font-weight:800;cursor:pointer}.btn.primary{background:var(--green);color:#042117}.btn.secondary{background:#16283b;color:white;border:1px solid var(--line)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}.metric{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:18px}.metric b{font-size:30px;display:block;margin-top:12px}.metric span{color:var(--muted);font-size:13px}.metric.green b{color:var(--green)}.metric.amber b{color:var(--amber)}
+.section-title{display:flex;justify-content:space-between;align-items:end;margin:24px 2px 12px}.section-title h3{margin:0;font-size:21px}.section-title span{color:var(--muted);font-size:13px}
+.job{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:17px;margin-bottom:12px}.job-head{display:flex;justify-content:space-between;gap:10px}.job h4{margin:0 0 6px;font-size:17px}.job p{margin:0;color:var(--muted);font-size:13px}.score{min-width:58px;height:58px;border-radius:18px;background:rgba(71,224,164,.12);display:grid;place-items:center;color:var(--green);font-weight:900}.tags{display:flex;gap:7px;flex-wrap:wrap;margin:14px 0}.tag{font-size:12px;padding:7px 10px;border-radius:999px;background:#15283c;color:#c9d6e4}.job .row{display:flex;gap:8px}.job .row button{flex:1}
+.search{width:100%;padding:15px;border-radius:16px;border:1px solid var(--line);background:#0d1b2d;color:white;outline:none;margin-bottom:14px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:18px;margin-bottom:12px}.panel h4{margin:0 0 12px}.panel p{color:var(--muted);line-height:1.8;margin:0}
+.progress{height:10px;background:#172a3e;border-radius:99px;overflow:hidden;margin:12px 0}.progress i{display:block;height:100%;background:var(--green);border-radius:99px}
+.bottom{position:fixed;z-index:50;left:0;right:0;bottom:0;background:rgba(6,13,24,.96);backdrop-filter:blur(18px);border-top:1px solid var(--line);padding:8px 10px calc(8px + env(safe-area-inset-bottom));display:flex;justify-content:center}.nav{width:min(760px,100%);display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+.nav button{border:0;background:transparent;color:#8293a7;border-radius:14px;padding:9px 4px;font-size:11px;font-weight:700}.nav button b{display:block;font-size:21px;line-height:1;margin-bottom:5px}.nav button.active{background:#14263a;color:var(--green)}
+.toast{position:fixed;left:50%;bottom:110px;transform:translateX(-50%) translateY(20px);background:white;color:#0b1522;padding:12px 18px;border-radius:14px;font-weight:800;opacity:0;pointer-events:none;transition:.25s;z-index:100;white-space:nowrap}.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+@media(max-width:390px){.hero h2{font-size:29px}.actions{flex-direction:column}.grid{gap:9px}.metric{padding:15px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="top"><div class="brand"><div class="avatar">N</div><div><h1>NASSER Career OS</h1><p>Personal Career Command Center</p></div></div></header>
+<main>
+<section id="home" class="view active">
+<div class="hero"><div class="pill"><i class="dot"></i> مركزك المهني جاهز</div><h2>مساء الخير ناصر.<br><span>ابدأ مهمتك اليوم.</span></h2><p>نظام شخصي لترتيب الفرص حسب ملاءمتها لخبرتك وأهدافك، ومتابعة كل طلب من الاكتشاف حتى المقابلة.</p><div class="actions"><button class="btn primary" onclick="go('jobs')">ابدأ مراجعة الفرص</button><button class="btn secondary" onclick="showToast('الموجز: 3 فرص تحتاج إجراء اليوم')">عرض الموجز الذكي</button></div></div>
+<div class="grid"><div class="metric green"><span>فرص مناسبة</span><b>7</b><span>مرتبة حسب الملاءمة</span></div><div class="metric amber"><span>تحتاج إجراء</span><b>3</b><span>أولوية مرتفعة</span></div><div class="metric"><span>طلبات نشطة</span><b>3</b><span>قيد المتابعة</span></div><div class="metric"><span>قوة الملف</span><b>88%</b><span>جاهزية جيدة</span></div></div>
+<div class="section-title"><h3>مهمة اليوم</h3><span>الأحد</span></div>
+<div class="panel"><h4>راجع فرصة أخصائي موارد بشرية</h4><p>تطابق مرتفع مع خبرتك في عمليات الموارد البشرية والعلاقات الحكومية. يفضّل التقديم خلال 24 ساعة.</p><button class="btn primary" style="margin-top:14px;width:100%" onclick="go('jobs')">فتح الفرصة</button></div>
+</section>
+
+<section id="jobs" class="view">
+<div class="section-title"><h3>الفرص</h3><span>7 نتائج تجريبية</span></div>
+<input class="search" id="search" placeholder="ابحث بالمسمى أو الشركة..." oninput="filterJobs()">
+<div id="jobsList">
+<div class="job" data-text="أخصائي موارد بشرية شركة صناعية الدمام"><div class="job-head"><div><h4>أخصائي موارد بشرية</h4><p>شركة صناعية • الدمام</p></div><div class="score">94%</div></div><div class="tags"><span class="tag">تقديم الآن</span><span class="tag">المنطقة الشرقية</span><span class="tag">خبرة 3+ سنوات</span></div><div class="row"><button class="btn primary" onclick="saveJob(this)">حفظ الفرصة</button><button class="btn secondary" onclick="showToast('تحليل AI: تطابق قوي جدًا')">تحليل AI</button></div></div>
+<div class="job" data-text="HR Operations Specialist مجموعة خدمات الخبر"><div class="job-head"><div><h4>HR Operations Specialist</h4><p>مجموعة خدمات • الخبر</p></div><div class="score">89%</div></div><div class="tags"><span class="tag">فرصة قوية</span><span class="tag">عمليات موارد بشرية</span></div><div class="row"><button class="btn primary" onclick="saveJob(this)">حفظ الفرصة</button><button class="btn secondary" onclick="showToast('تحليل AI: تحتاج إبراز الإنجازات')">تحليل AI</button></div></div>
+<div class="job" data-text="مسؤول علاقات حكومية مقاولات الرياض"><div class="job-head"><div><h4>مسؤول علاقات حكومية</h4><p>شركة مقاولات • الرياض</p></div><div class="score">81%</div></div><div class="tags"><span class="tag">مناسبة</span><span class="tag">الرياض</span></div><div class="row"><button class="btn primary" onclick="saveJob(this)">حفظ الفرصة</button><button class="btn secondary" onclick="showToast('تحليل AI: مناسبة مع مخاطرة الموقع')">تحليل AI</button></div></div>
+</div>
+</section>
+
+<section id="applications" class="view">
+<div class="section-title"><h3>طلباتي</h3><span>3 طلبات</span></div>
+<div class="panel"><h4>أخصائي موارد بشرية — شركة صناعية</h4><p>الحالة: تم تجهيز الطلب</p><div class="progress"><i style="width:70%"></i></div><button class="btn secondary" onclick="showToast('التالي: مراجعة السيرة المخصصة')">عرض الخطوة التالية</button></div>
+<div class="panel"><h4>HR Operations Specialist — مجموعة خدمات</h4><p>الحالة: بانتظار التقديم</p><div class="progress"><i style="width:45%"></i></div><button class="btn secondary" onclick="showToast('التالي: إنشاء رسالة مسؤول التوظيف')">عرض الخطوة التالية</button></div>
+<div class="panel"><h4>مسؤول علاقات حكومية — شركة مقاولات</h4><p>الحالة: محفوظة للمراجعة</p><div class="progress"><i style="width:25%"></i></div><button class="btn secondary" onclick="showToast('راجع قرار الانتقال للرياض')">عرض الخطوة التالية</button></div>
+</section>
+
+<section id="profile" class="view">
+<div class="section-title"><h3>ملفي المهني</h3><span>Master CV v1.0</span></div>
+<div class="panel"><h4>ناصر النويصر</h4><p>HR Specialist | HR Operations & Government Relations<br>المنطقة الشرقية، المملكة العربية السعودية</p></div>
+<div class="panel"><h4>جاهزية الملف</h4><div class="progress"><i style="width:88%"></i></div><p>88% — الملف قوي. أكبر فرصة للتحسين هي إضافة نتائج رقمية أوضح للإنجازات.</p></div>
+<div class="panel"><h4>القاعدة الأساسية</h4><p>السيرة الرئيسية لا تتغير. لكل وظيفة يتم إنشاء نسخة مشتقة بعد موافقتك، بدون اختلاق خبرات أو مهارات.</p></div>
+<button class="btn primary" style="width:100%" onclick="showToast('تم تجهيز تحليل الملف')">تحليل الملف بالذكاء الاصطناعي</button>
+</section>
+</main>
+</div>
+
+<nav class="bottom"><div class="nav">
+<button class="active" data-view="home" onclick="go('home')"><b>⌂</b>الرئيسية</button>
+<button data-view="jobs" onclick="go('jobs')"><b>◎</b>الفرص</button>
+<button data-view="applications" onclick="go('applications')"><b>▣</b>طلباتي</button>
+<button data-view="profile" onclick="go('profile')"><b>♙</b>ملفي</button>
+</div></nav>
+<div id="toast" class="toast"></div>
+<script>
+function go(id){document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===id));window.scrollTo({top:0,behavior:'smooth'})}
+function showToast(text){const t=document.getElementById('toast');t.textContent=text;t.classList.add('show');clearTimeout(window.tt);window.tt=setTimeout(()=>t.classList.remove('show'),2200)}
+function saveJob(btn){btn.textContent='تم الحفظ ✓';btn.disabled=true;showToast('تمت إضافة الفرصة إلى طلباتك')}
+function filterJobs(){const q=document.getElementById('search').value.trim().toLowerCase();document.querySelectorAll('.job').forEach(j=>j.style.display=j.dataset.text.toLowerCase().includes(q)?'block':'none')}
+</script>
+</body>
+</html>
